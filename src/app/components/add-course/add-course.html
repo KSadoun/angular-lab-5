@@ -1,0 +1,52 @@
+<div class="flex items-center justify-center min-h-screen bg-gray-100">
+    
+    <form #prdForm="ngForm" (ngSubmit)="onSubmit()" class="bg-white p-8 rounded-lg shadow-lg w-full max-w-md">
+        <h2 class="text-2xl font-bold mb-6 text-gray-800">Add Course</h2>
+
+        <div class="mb-4">
+            <label class="block text-gray-700 font-semibold mb-2">Course Name</label>
+            <input type="text" [(ngModel)]="courseName" name="courseName" placeholder="Enter course name" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+
+        <div class="mb-4">
+            <label class="block text-gray-700 font-semibold mb-2">Seats Available</label>
+            <input type="number" [(ngModel)]="seatsAvailable" name="seatsAvailable" placeholder="Enter available seats" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+
+        <div class="mb-4">
+            <label class="block text-gray-700 font-semibold mb-2">Price</label>
+            <input type="number" [(ngModel)]="price" name="price" placeholder="Enter price" step="0.01" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+
+        <div class="mb-4">
+            <label class="block text-gray-700 font-semibold mb-2">Instructor</label>
+            <input type="text" [(ngModel)]="instructor" name="instructor" placeholder="Enter instructor name" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+
+        <div class="mb-4">
+            <label class="block text-gray-700 font-semibold mb-2">Category</label>
+            <select [(ngModel)]="selectedCategoryId" name="selectedCategoryId" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option value="" disabled selected>Select category</option>
+                @for(category of categories | async; track category.id) {
+                    <option [value]="category.id">{{ category.name }}</option>
+                }  
+            </select>
+        </div>
+
+
+            <button [disabled]="!prdForm.valid" type="submit" class="w-full bg-blue-500 text-white font-semibold py-2 rounded-lg hover:bg-blue-600 transition">Submit</button>
+        </form>
+
+        <!-- Live preview of form values -->
+        <div class="mt-8 bg-white p-6 rounded-lg shadow-lg w-full max-w-md">
+            <h3 class="text-xl font-bold mb-4 text-gray-700">Live Form Values</h3>
+            <ul class="text-gray-800">
+                <li><strong>Course Name:</strong> {{ courseName }}</li>
+                <li><strong>Seats Available:</strong> {{ seatsAvailable }}</li>
+                <li><strong>Price:</strong> {{ price }}</li>
+                <li><strong>Instructor:</strong> {{ instructor }}</li>
+                <li><strong>Category ID:</strong> {{ selectedCategoryId }}</li>
+                <li><strong>Image:</strong> {{ image?.name }}</li>
+            </ul>
+        </div>
+</div>

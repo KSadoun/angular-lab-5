@@ -1,0 +1,15 @@
+<div class="text-center mb-12">
+    <h2>Order Price: {{ receivedPrice }}</h2>
+<select name="" id="" #select class="w-50 bg-white p-2 shadow " [ngModel]="selectedCategoryId" (ngModelChange)="selectedCategoryId = +$event">
+    @if (selectedCategoryId == 0) {
+        <option value="0" selected disabled>Select an Option</option>
+    }
+    @for (category of categories; track category.id){
+        <option [value]="category.id">{{ category.name }}</option>
+    }
+</select>
+</div>
+
+<h3 class="text-center">Child Start</h3>
+<app-courses [selectedCategoryId]="selectedCategoryId"
+  (onPriceChange)="setOrderPrice($event)"></app-courses>

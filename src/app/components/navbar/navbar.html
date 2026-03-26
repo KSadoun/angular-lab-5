@@ -1,0 +1,42 @@
+<nav class="bg-slate-900 text-white shadow-lg">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-16">
+      <!-- Logo -->
+      <div class="flex-shrink-0">
+        <h1 class="text-2xl font-bold text-blue-400">SchoolHub</h1>
+      </div>
+      
+      <!-- Navigation Links -->
+      <div class="flex space-x-1">
+        <a 
+          routerLink="order" 
+          routerLinkActive="bg-blue-600 text-white"
+          [routerLinkActiveOptions]="{ exact: false }"
+          class="px-3 py-2 rounded-md text-sm font-medium hover:bg-slate-700 transition-colors duration-200">
+          Courses
+        </a>
+        <a 
+          routerLink="add-course" 
+          routerLinkActive="bg-blue-600 text-white"
+          [routerLinkActiveOptions]="{ exact: false }"
+          class="px-3 py-2 rounded-md text-sm font-medium hover:bg-slate-700 transition-colors duration-200">
+          Add Course
+        </a>
+        <a 
+          routerLink="about-us" 
+          routerLinkActive="bg-blue-600 text-white"
+          [routerLinkActiveOptions]="{ exact: false }"
+          class="px-3 py-2 rounded-md text-sm font-medium hover:bg-slate-700 transition-colors duration-200">
+          About Us
+        </a>
+        <a 
+          routerLink="login" 
+          routerLinkActive="bg-blue-600 text-white"
+          [routerLinkActiveOptions]="{ exact: false }"
+          class="px-3 py-2 rounded-md text-sm font-medium hover:bg-blue-600 bg-blue-500 transition-colors duration-200">
+          Login
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>

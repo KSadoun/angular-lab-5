@@ -1,0 +1,66 @@
+
+<div class="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 py-12 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-2xl mx-auto">
+    <div class="bg-white rounded-lg shadow-xl overflow-hidden">
+      <!-- Header -->
+      <div class="bg-gradient-to-r from-blue-600 to-blue-800 px-6 py-8">
+        <h1 class="text-3xl font-bold text-white">Course Details</h1>
+        <p class="text-blue-100 mt-2">Complete information about this course</p>
+      </div>
+
+
+      <img [src]="course?.image" [alt]="course?.title">
+
+      <!-- Content -->
+      <div class="p-8">
+        <dl class="space-y-6">
+          <!-- Instructor -->
+          <div class="border-b border-slate-200 pb-6">
+            <dt class="text-sm font-semibold text-slate-500 uppercase tracking-wide">Instructor</dt>
+            <dd class="mt-2 text-xl text-slate-900 font-medium">
+              {{ course?.instructor || 'Not assigned' }}
+            </dd>
+          </div>
+
+          <!-- Price -->
+          <div class="border-b border-slate-200 pb-6">
+            <dt class="text-sm font-semibold text-slate-500 uppercase tracking-wide">Price</dt>
+            <dd class="mt-2 text-xl text-blue-600 font-bold">
+              ${{ course?.price || '0.00' }}
+            </dd>
+          </div>
+
+          <!-- Available Seats -->
+          <div class="border-b border-slate-200 pb-6">
+            <dt class="text-sm font-semibold text-slate-500 uppercase tracking-wide">Available Seats</dt>
+            <dd class="mt-2 text-xl text-slate-900 font-medium">
+              {{ course?.seats || '0' }} seats
+            </dd>
+          </div>
+
+          <!-- Category -->
+          <div>
+            <dt class="text-sm font-semibold text-slate-500 uppercase tracking-wide">Category ID</dt>
+            <dd class="mt-2 text-xl text-slate-900 font-medium">
+              {{ course?.categoryId || 'Uncategorized' }}
+            </dd>
+          </div>
+        </dl>
+
+        <!-- Action Buttons -->
+        <div class="mt-8 flex flex-col sm:flex-row gap-4">
+          <button class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-200">
+            Enroll Now
+          </button>
+          <button class="flex-1 bg-slate-200 hover:bg-slate-300 text-slate-900 font-semibold py-3 px-6 rounded-lg transition-colors duration-200">
+            Go Back
+          </button>
+
+          <a [routerLink]="['/details', 4]"  class="flex-1 bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-200">
+            go To course 4
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

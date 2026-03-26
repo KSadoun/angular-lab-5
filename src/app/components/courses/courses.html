@@ -1,0 +1,64 @@
+<div class="min-h-screen bg-gray-100 p-8">
+    <div class="max-w-6xl mx-auto">
+        <h1 class="text-4xl font-bold text-gray-800 mb-8">Courses</h1>
+        <h3 class="mb-2 text-center">Categories</h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+           @for(course of filteredCourses; track course.id) {
+                <!-- course card here -->
+                <div class="bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300 overflow-hidden">
+                    <!-- Image -->
+                    <img [src]="course.image" [alt]="course.title" class="w-full h-48 object-cover">
+                    
+                    <div class="p-6">
+                        <!-- Title and ID -->
+                        <div class="flex  items-center justify-between mb-4">
+                            <h2 class="text-xl font-bold text-gray-800" [class.text-red-800]="course.seats==0">{{ course.title }}</h2>
+                            @if (course.seats == 0) {
+                                <span class="bg-red-200 px-3 rounded-lg text-red-900">Full</span>
+                            }
+                            @else if (course.seats < 3) {
+                                <span class="bg-orange-200 px-3 rounded-lg text-orange-900">Almost Full</span>
+                            }
+                        </div>
+                        
+                        <!-- Instructor -->
+                        <div class="mb-4">
+                            <p class="text-gray-600 text-sm mb-1">Instructor</p>
+                            <p class="text-gray-900 font-semibold">{{ course.instructor }}</p>
+                        </div>
+                        
+                        <!-- Price -->
+                        <div class="mb-4">
+                            <p class="text-gray-600 text-sm mb-1">Price {{course.price}}</p>
+                            <p class="text-2xl font-bold text-blue-600">${{ course.price | discount:50 }}</p>
+                        </div>
+                        
+                        <!-- Seats Available -->
+                        <div class="mb-4">
+                            <p class="text-gray-600 text-sm mb-1">Available Seats</p>
+                            <p class="text-gray-900 font-semibold">{{ course.seats }} seats</p>
+                        </div>
+                        
+                        <!-- Category ID -->
+                        <div class="mb-4">
+                            <p class="text-gray-600 text-sm mb-1">Category</p>
+                            <span class="bg-gray-200 text-gray-800 text-xs font-semibold px-3 py-1 rounded">Cat ID: {{ course.categoryId }}</span>
+                        </div>
+                        
+                        <!-- Action Button -->
+                        <button class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded transition-colors duration-200" [disabled]="course.seats==0" [class.cursor-not-allowed]="course.seats==0" [class.opacity-50]="course.seats==0" disable disabledColor="grey" defaultColor="blue">
+                            Enroll Now
+                        </button>
+
+                        <!-- Action Button -->
+                        <button class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded transition-colors duration-200" (click)="navigateToDetails(course.id)">
+                            Details
+                        </button>
+                    </div>
+                </div>
+            }
+
+        </div>
+    </div>
+</div>
